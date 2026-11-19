@@ -26,3 +26,21 @@ SELECT COUNT(*) linhas_itens,COUNT(DISTINCT p.pid) pedidos,SUM(i.qtd*i.preco) fa
 SELECT COUNT(*) pedidos,SUM(total) faturamento,ROUND(AVG(total),2) ticket_medio
  FROM (SELECT p.pid,SUM(i.qtd*i.preco) total FROM PEDIDO p JOIN ITEM i ON p.pid=i.pid
  WHERE p.status='CONCLUIDO' GROUP BY p.pid) t;
+
+ -- respostas
+ -- Acrescente total zero para cliente sem pedido concluído.
+
+
+ -- Encontre produtos nunca vendidos em pedido concluído 
+    
+SELECT p.rid, p.descricao FROM PRODUTO AS p WHERE NOT EXISTS (SELECT 1 FROM ITEM AS i JOIN PEDIDO AS ped ON ped.pid = i.pid WHERE i.rid = p.rid AND ped.status = 'Concluido') ORDER BY p.rid;
+-- resultado:
++-----+-----------+
+| rid | descricao |
++-----+-----------+
+|  30 | Cadeira   |
+|  50 | Mesa      |
++-----+-----------+
+2 rows in set (0.01 sec)
+
+--produtos nunca presentes em qualquer ITEM.

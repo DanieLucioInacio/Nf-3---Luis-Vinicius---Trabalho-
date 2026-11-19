@@ -19,6 +19,9 @@ ROLLBACK;
 ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`loja_cerrado`.`PEDIDO`, CONSTRAINT `fk_pedido_cliente` FOREIGN KEY (`cid`) REFERENCES `CLIENTE` (`cid`) ON DELETE RESTRICT ON UPDATE CASCADE)
 
 ```
+Para fazer o diagrama ER do banco eu usei mermaid usando esse editor live:
+
+https://mermaid.live/edit#pako:eNqdkkFvgjAUx79K885gWhwgvYqHHYwL08tCsjS0YjNoWWkTHfrdF0TMDImH9fb--fX3Xl_aQaG5AArCpJKVhtW5Qgih5e59u1mvMnQ--77u0CZLVxmiqKlYIdqBGbIeON-Az9ftao0oKrSyTKob95Zt0t1y-6AaSamKyvHReO_aDXV_WmukKpHkk0ixWkxCUTNZDenl75jPjZxZgbThwqTMTqWtZda1D9bxUf-YdF9pZlFjZCGmgw6L-WOVyqJvx5SV9vTMAR6URnKg1jjhQS1MzfoSrq4c7EHUIgeKcjCCu6PPmfnyC11pk0Ou-vsNUx9a16PCaFcegO5Z1QoPXNMv6fZJ7ohQXJildsoCJSS6OoB2cARK4ni2CIIkIXiBQxKTFw9OQIN4loQ4xPMEz0lA4mh-8eDn2hbPFnGIMcZBhOMoCcPk8guMt8VS
 
 ```mermaid
 ---

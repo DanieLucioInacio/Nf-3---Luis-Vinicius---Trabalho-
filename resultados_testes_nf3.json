@@ -1,0 +1,105 @@
+{
+  "engine": "SQLite",
+  "tests": [
+    {
+      "test": "Contagem inicial das tabelas",
+      "status": "PASSOU",
+      "result": "{'CLIENTE': 5, 'PEDIDO': 5, 'PRODUTO': 5, 'ITEM': 9, 'CLIENTE_PF': 4, 'CLIENTE_PJ': 1, 'ENDERECO_ENTREGA': 3}"
+    },
+    {
+      "test": "FK: pedido com cliente inexistente",
+      "status": "PASSOU",
+      "result": "Rejeitado corretamente: FOREIGN KEY constraint failed"
+    },
+    {
+      "test": "CHECK: status fora da lista",
+      "status": "PASSOU",
+      "result": "Rejeitado corretamente: CHECK constraint failed: status IN ('CONCLUIDO','PENDENTE','CANCELADO')"
+    },
+    {
+      "test": "CHECK: quantidade zero",
+      "status": "PASSOU",
+      "result": "Rejeitado corretamente: CHECK constraint failed: qtd>0"
+    },
+    {
+      "test": "CHECK: sequência de endereço zero",
+      "status": "PASSOU",
+      "result": "Rejeitado corretamente: CHECK constraint failed: seq>0"
+    },
+    {
+      "test": "PK composta de ENDERECO_ENTREGA",
+      "status": "PASSOU",
+      "result": "Rejeitado corretamente: UNIQUE constraint failed: ENDERECO_ENTREGA.cid, ENDERECO_ENTREGA.seq"
+    },
+    {
+      "test": "PK composta de ITEM",
+      "status": "PASSOU",
+      "result": "Rejeitado corretamente: UNIQUE constraint failed: ITEM.pid, ITEM.rid"
+    },
+    {
+      "test": "UNIQUE de CPF",
+      "status": "PASSOU",
+      "result": "Rejeitado corretamente: UNIQUE constraint failed: CLIENTE_PF.cpf"
+    },
+    {
+      "test": "Relacionamento 1:N CLIENTE/PEDIDO",
+      "status": "PASSOU",
+      "result": "[(101, 1), (102, 1)]"
+    },
+    {
+      "test": "Seleção de clientes de Catalao",
+      "status": "PASSOU",
+      "result": "[(1, 'Ana'), (3, 'Carla'), (5, 'Eva')]"
+    },
+    {
+      "test": "Subtotal por pedido concluído",
+      "status": "PASSOU",
+      "result": "[(101, 310), (103, 980), (104, 1130)]"
+    },
+    {
+      "test": "Faturamento total de pedidos concluídos",
+      "status": "PASSOU",
+      "result": "2420"
+    },
+    {
+      "test": "HAVING: pedidos acima de R$ 500",
+      "status": "PASSOU",
+      "result": "[(102, 600), (103, 980), (104, 1130), (105, 1200)]"
+    },
+    {
+      "test": "Diferença LEFT JOIN com filtro no ON/WHERE",
+      "status": "PASSOU",
+      "result": "{'filtro_no_ON': [('Ana', 101), ('Bruno', 103), ('Carla', 104), ('Diego', None), ('Eva', None)], 'filtro_no_WHERE': [('Ana', 101), ('Bruno', 103), ('Carla', 104)]}"
+    },
+    {
+      "test": "NOT IN com NULL",
+      "status": "PASSOU",
+      "result": "[]"
+    },
+    {
+      "test": "Consulta parametrizada (entrada maliciosa como dado)",
+      "status": "PASSOU",
+      "result": "[]"
+    },
+    {
+      "test": "VIEW v_localidades",
+      "status": "PASSOU",
+      "result": "[(2, 'Paracatu')]"
+    },
+    {
+      "test": "Índice composto e EXPLAIN QUERY PLAN",
+      "status": "PASSOU",
+      "result": "[(2, 0, 0, 'SEARCH PEDIDO USING COVERING INDEX ix_pedido_cid_status (cid=? AND status=?)')]"
+    },
+    {
+      "test": "ROLLBACK desfaz inserção",
+      "status": "PASSOU",
+      "result": "0"
+    },
+    {
+      "test": "Backup/restauração de teste em SQLite",
+      "status": "PASSOU",
+      "result": "{'PEDIDO': 5, 'ITEM': 9, 'subtotal_101': 310, 'subtotal_103': 980}"
+    }
+  ]
+}
